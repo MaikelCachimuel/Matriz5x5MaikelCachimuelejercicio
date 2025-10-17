@@ -1,20 +1,25 @@
 #include <stdio.h>
 
 int main() {
-    int Cachimuel[5][5];
     int filas, columnas;
-    
-    
-    for(filas = 0; filas < 5; filas++) {
-        for(columnas = 0; columnas < 5; columnas++) {
-            Cachimuel[filas][columnas] = 0;
+    printf("Ingrese el numero de filas: ");
+    scanf("%d", &filas);
+    printf("Ingrese el numero de columnas: ");
+    scanf("%d", &columnas);
+    int Cachimuel[filas][columnas];  
+    for (int f = 0; f < filas; f++) {
+        for (int c = 0; c < columnas; c++) {
+            if (f == c) {
+                Cachimuel[f][c] = 1; 
+            } else {
+                Cachimuel[f][c] = 0; 
+            }
         }
     }
-
-    printf("Matriz Cachimuel 5x5:\n");
-    for(filas = 0; filas < 5; filas++) {
-        for(columnas = 0; columnas < 5; columnas++) {
-            printf("%3d ", Cachimuel[filas][columnas]);
+    printf("\nMatriz Cachimuel %dx%d :\n", filas, columnas);
+    for (int f = 0; f < filas; f++) {
+        for (int c = 0; c < columnas; c++) {
+            printf("%3d ", Cachimuel[f][c]);
         }
         printf("\n");
     }
